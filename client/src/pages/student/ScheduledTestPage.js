@@ -5,6 +5,7 @@ import axios from 'axios';
 import LatexRenderer from '../../components/LatexRenderer';
 import { API_URL } from '../../services/api';
 import './JEEMainTest.css';
+import Loading from '../../components/Loading';
 
 const ScheduledTestPage = () => {
   const { testId } = useParams();
@@ -127,7 +128,7 @@ const ScheduledTestPage = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading test...</div>;
+    return <Loading />
   }
 
   if (!test) {

@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import axios from 'axios';
 import { API_URL } from '../../services/api';
 import './DemoLeads.css';
+import Loading from '../../components/Loading';
 
 const DemoLeads = () => {
   const [leads, setLeads] = useState([]);
@@ -123,7 +124,7 @@ const DemoLeads = () => {
   };
 
   if (loading && leads.length === 0) {
-    return <div className="loading">Loading demo leads...</div>;
+    return <Loading />
   }
 
   return (

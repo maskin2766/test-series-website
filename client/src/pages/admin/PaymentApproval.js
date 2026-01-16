@@ -5,6 +5,7 @@ import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Badge from '../../components/ui/Badge';
 import { API_URL } from '../../services/api';
+import Loading from '../../components/Loading';
 
 const PaymentApproval = () => {
   const [payments, setPayments] = useState([]);
@@ -94,7 +95,7 @@ const PaymentApproval = () => {
 
   if (loading) {
     return <div className="flex items-center justify-center min-h-screen">
-      <div className="text-xl">Loading payments...</div>
+      <div className="text-xl"><Loading /></div>
     </div>;
   }
 

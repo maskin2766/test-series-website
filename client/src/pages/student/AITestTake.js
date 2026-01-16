@@ -5,6 +5,7 @@ import axios from 'axios';
 import LatexRenderer from '../../components/LatexRenderer';
 import './JEEMainTest.css';
 import { API_URL } from '../../services/api';
+import Loading from '../../components/Loading';
 
 const AITestTake = () => {
   const location = useLocation();
@@ -92,7 +93,8 @@ const AITestTake = () => {
   };
 
   if (!testData) {
-    return <div className="loading">Loading test...</div>;
+    // return <div className="loading">Loading test...</div>;
+    return <Loading />
   }
 
   const currentQuestion = testData.questions[currentQuestionIndex];

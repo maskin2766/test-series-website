@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import { adminService } from '../../services/api';
 import api from '../../services/api';
 import './Dashboard.css';
+import Loading from '../../components/Loading';
 
 const AdminDashboard = () => {
   const [stats, setStats] = useState(null);
@@ -43,7 +44,7 @@ const AdminDashboard = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading dashboard...</div>;
+    return <Loading />
   }
 
   return (

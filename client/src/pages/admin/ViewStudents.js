@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { adminService } from '../../services/api';
 import './ViewStudents.css';
+import Loading from '../../components/Loading';
 
 const ViewStudents = () => {
   const [students, setStudents] = useState([]);
@@ -30,7 +31,7 @@ const ViewStudents = () => {
   );
 
   if (loading) {
-    return <div className="loading">Loading students...</div>;
+    return <Loading />
   }
 
   return (

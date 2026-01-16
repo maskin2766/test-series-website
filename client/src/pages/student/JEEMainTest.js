@@ -6,6 +6,7 @@ import { Card, Button } from '../../components/ui';
 import LatexRenderer from '../../components/LatexRenderer';
 import './JEEMainTest.css';
 import { API_URL } from '../../services/api';
+import Loading from '../../components/Loading';
 
 // Helper to ensure option/question image URLs are absolute and publicly accessible
 const resolveImageUrl = (url) => {
@@ -22,7 +23,7 @@ const JEEMainTest = () => {
   const { testId } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  
+
   const [test, setTest] = useState(null);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -34,7 +35,7 @@ const JEEMainTest = () => {
   const [isLandscape, setIsLandscape] = useState(true);
   const [isDemoTest, setIsDemoTest] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  
+
   // Time tracking per question
   const [questionStartTime, setQuestionStartTime] = useState(Date.now());
   const [questionTimeTracking, setQuestionTimeTracking] = useState({});
@@ -44,7 +45,7 @@ const JEEMainTest = () => {
     const checkMobileAndOrientation = () => {
       const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth <= 768;
       const isLandscapeMode = window.innerWidth > window.innerHeight;
-      
+
       setIsMobile(isMobileDevice);
       setIsLandscape(isLandscapeMode);
     };
@@ -68,13 +69,13 @@ const JEEMainTest = () => {
   useEffect(() => {
     if (!showInstructions) {
       enterFullscreen();
-      
+
       // Disable page scrolling - prevent body scroll only
       document.body.style.overflow = 'hidden';
       document.body.style.height = '100vh';
       document.body.style.position = 'fixed';
       document.body.style.width = '100%';
-      
+
       // Prevent ALL exit attempts
       const handleBeforeUnload = (e) => {
         e.preventDefault();
@@ -94,11 +95,11 @@ const JEEMainTest = () => {
       const handleKeyDown = (e) => {
         // Block F11, Escape, Alt+Tab, Windows Key, Alt+F4, Ctrl+W, Ctrl+T, etc.
         if (
-          e.key === 'F11' || 
-          e.key === 'Escape' || 
+          e.key === 'F11' ||
+          e.key === 'Escape' ||
           e.keyCode === 27 || // Escape keyCode
           e.which === 27 ||   // Escape which
-          e.key === 'Meta' || 
+          e.key === 'Meta' ||
           e.key === 'Alt' ||
           (e.altKey && e.key === 'Tab') ||
           (e.altKey && e.key === 'F4') ||
@@ -173,7 +174,7 @@ const JEEMainTest = () => {
         document.body.style.height = '';
         document.body.style.position = '';
         document.body.style.width = '';
-        
+
         window.removeEventListener('beforeunload', handleBeforeUnload);
         document.removeEventListener('fullscreenchange', handleFullscreenChange);
         document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
@@ -225,8 +226,8 @@ const JEEMainTest = () => {
 
   const exitFullscreen = () => {
     try {
-      if (document.fullscreenElement || document.webkitFullscreenElement || 
-          document.mozFullScreenElement || document.msFullscreenElement) {
+      if (document.fullscreenElement || document.webkitFullscreenElement ||
+        document.mozFullScreenElement || document.msFullscreenElement) {
         if (document.exitFullscreen) {
           document.exitFullscreen().catch(err => console.log('Fullscreen exit error:', err));
         } else if (document.webkitExitFullscreen) { /* Safari */
@@ -279,7 +280,7 @@ const JEEMainTest = () => {
   // Flatten all questions into a single array (1-75)
   const getAllQuestions = () => {
     if (!test) return [];
-    
+
     // Handle demo test structure (flat questions array)
     if (test.questions && Array.isArray(test.questions)) {
       return test.questions.map((q, idx) => ({
@@ -287,13 +288,13 @@ const JEEMainTest = () => {
         overallNumber: idx + 1
       }));
     }
-    
+
     // Handle regular JEE test structure (nested by subject and section)
     if (!test.jeeMainStructure) return [];
-    
+
     const allQuestions = [];
     const subjects = ['Physics', 'Chemistry', 'Mathematics'];
-    
+
     subjects.forEach(subject => {
       // Section A - 20 MCQ questions
       const sectionA = test.jeeMainStructure[subject]?.sectionA || [];
@@ -306,7 +307,7 @@ const JEEMainTest = () => {
           overallNumber: allQuestions.length + 1
         });
       });
-      
+
       // Section B - 5 Numerical questions
       const sectionB = test.jeeMainStructure[subject]?.sectionB || [];
       sectionB.forEach((q, idx) => {
@@ -319,7 +320,7 @@ const JEEMainTest = () => {
         });
       });
     });
-    
+
     console.log('All questions:', allQuestions);
     console.log('First question:', allQuestions[0]);
     return allQuestions;
@@ -337,12 +338,12 @@ const JEEMainTest = () => {
   // Track time spent on a question before navigating away
   const trackQuestionTime = (fromIndex) => {
     if (questionStartTime === null) return;
-    
+
     const timeSpent = Math.floor((Date.now() - questionStartTime) / 1000); // Convert to seconds
-    
+
     setQuestionTimeTracking(prev => {
       const existing = prev[fromIndex] || { visited: false, firstVisit: 0, revisits: [] };
-      
+
       if (!existing.visited) {
         // First time visiting this question
         return {
@@ -482,7 +483,7 @@ const JEEMainTest = () => {
   const getQuestionCount = (status) => {
     let count = 0;
     const totalQuestions = getAllQuestions().length;
-    
+
     for (let i = 0; i < totalQuestions; i++) {
       if (getQuestionStatus(i) === status) {
         count++;
@@ -579,7 +580,9 @@ const JEEMainTest = () => {
   };
 
   if (loading) {
-    return <div className="loading-spinner">Loading test...</div>;
+    return <div className='flex h-screen justify-center items-center'>
+      <Loading />
+    </div>
   }
 
   // Show rotation prompt for mobile devices in portrait mode
@@ -588,15 +591,15 @@ const JEEMainTest = () => {
       <div className="fixed inset-0 flex items-center justify-center bg-gradient-to-br from-blue-600 via-purple-600 to-indigo-700">
         <div className="text-center text-white p-8 max-w-md mx-4">
           <div className="mb-6 flex justify-center">
-            <svg 
-              className="w-24 h-24 animate-spin-slow" 
+            <svg
+              className="w-24 h-24 animate-spin-slow"
               style={{ animation: 'spin 3s linear infinite' }}
-              viewBox="0 0 24 24" 
-              fill="none" 
+              viewBox="0 0 24 24"
+              fill="none"
               stroke="currentColor"
             >
-              <rect x="2" y="5" width="20" height="14" rx="2" strokeWidth="2"/>
-              <path d="M12 2v3M12 19v3" strokeWidth="2" strokeLinecap="round"/>
+              <rect x="2" y="5" width="20" height="14" rx="2" strokeWidth="2" />
+              <path d="M12 2v3M12 19v3" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
           <h2 className="text-3xl font-bold mb-4">Please Rotate Your Device</h2>
@@ -691,9 +694,8 @@ const JEEMainTest = () => {
                     </p>
                   </div>
                   <div className="flex gap-2">
-                    <span className={`px-2 py-0.5 rounded text-xs font-semibold ${
-                      currentQuestion?.section === 'A' ? 'bg-yellow-100 text-yellow-800' : 'bg-blue-100 text-blue-800'
-                    }`}>
+                    <span className={`px-2 py-0.5 rounded text-xs font-semibold ${currentQuestion?.section === 'A' ? 'bg-yellow-100 text-yellow-800' : 'bg-blue-100 text-blue-800'
+                      }`}>
                       {currentQuestion?.section === 'A' ? 'Negative Marking: -1' : 'No Negative Marking'}
                     </span>
                     <span className="px-3 py-1 rounded text-xs font-semibold bg-green-100 text-green-800">
@@ -723,7 +725,7 @@ const JEEMainTest = () => {
                 <div className="px-4">
                   <div className="mb-6">
                     <p className="text-xs text-gray-600">Question {currentQuestion?.questionNumber || (currentQuestionIndex + 1)}:</p>
-                    
+
                     {/* Debug info - remove this after fixing */}
                     {!currentQuestion.question && (
                       <div className="bg-yellow-100 p-4 mb-4 rounded">
@@ -731,18 +733,18 @@ const JEEMainTest = () => {
                         <pre className="text-xs mt-2 overflow-auto">{JSON.stringify(currentQuestion, null, 2)}</pre>
                       </div>
                     )}
-                    
+
                     <div className="text-base leading-relaxed mb-6 min-h-[100px]">
                       {currentQuestion.question ? (
                         <>
-                          <LatexRenderer 
-                            content={currentQuestion.question.replace(/^(Physics|Chemistry|Mathematics)\s+(MCQ|Numerical)\s+Question\s+\d+:\s*/, '')} 
+                          <LatexRenderer
+                            content={currentQuestion.question.replace(/^(Physics|Chemistry|Mathematics)\s+(MCQ|Numerical)\s+Question\s+\d+:\s*/, '')}
                           />
                           {currentQuestion.questionImage && (
                             <div className="mt-4">
-                              <img 
-                                src={resolveImageUrl(currentQuestion.questionImage)} 
-                                alt="Question diagram" 
+                              <img
+                                src={resolveImageUrl(currentQuestion.questionImage)}
+                                alt="Question diagram"
                                 className="max-w-full max-h-80 object-contain border rounded shadow-sm"
                               />
                             </div>
@@ -766,17 +768,15 @@ const JEEMainTest = () => {
                           <div
                             key={index}
                             onClick={() => handleAnswer(optionLabel)}
-                            className={`flex items-start p-3 rounded border-2 cursor-pointer transition-all ${
-                              isSelected
+                            className={`flex items-start p-3 rounded border-2 cursor-pointer transition-all ${isSelected
                                 ? 'border-blue-500 bg-blue-50'
                                 : 'border-gray-300 hover:border-blue-300 hover:bg-gray-50'
-                            }`}
+                              }`}
                           >
-                            <div className={`flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center mr-3 mt-0.5 ${
-                              isSelected 
-                                ? 'border-blue-500 bg-blue-500' 
+                            <div className={`flex-shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center mr-3 mt-0.5 ${isSelected
+                                ? 'border-blue-500 bg-blue-500'
                                 : 'border-gray-400 bg-white'
-                            }`}>
+                              }`}>
                               {isSelected && (
                                 <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -788,9 +788,9 @@ const JEEMainTest = () => {
                               <LatexRenderer content={option} />
                               {currentQuestion.optionImages && currentQuestion.optionImages[index] && (
                                 <div className="mt-2 ml-8">
-                                  <img 
-                                    src={resolveImageUrl(currentQuestion.optionImages[index])} 
-                                    alt={`Option ${optionLabel}`} 
+                                  <img
+                                    src={resolveImageUrl(currentQuestion.optionImages[index])}
+                                    alt={`Option ${optionLabel}`}
                                     className="max-w-sm max-h-40 object-contain border rounded"
                                   />
                                 </div>
@@ -808,7 +808,7 @@ const JEEMainTest = () => {
                       <label className="block text-sm font-medium mb-2 text-gray-700">
                         Enter your answer (numerical value between 0 and 9999):
                       </label>
-                      
+
                       {/* Answer Input - Top */}
                       <input
                         type="text"
@@ -822,7 +822,7 @@ const JEEMainTest = () => {
                       <p className="text-xs text-gray-500 mb-3">
                         * Use decimal point if needed (e.g., 12.5, 0.33). Round off to 2 decimal places.
                       </p>
-                      
+
                       {/* Virtual Numpad - Below input (3-column keypad) */}
                       <div className="bg-gray-100 p-3 rounded-lg virtual-numpad" style={{ width: '200px' }}>
                         <div className="virtual-numpad-grid">
@@ -855,13 +855,13 @@ const JEEMainTest = () => {
                           </button>
 
                           <button
-  onClick={() => {
-    // Do nothing! Enter should NOT affect answer storage
-  }}
-  className="vn-btn enter-btn"
->
-  Enter
-</button>
+                            onClick={() => {
+                              // Do nothing! Enter should NOT affect answer storage
+                            }}
+                            className="vn-btn enter-btn"
+                          >
+                            Enter
+                          </button>
 
                         </div>
 
@@ -940,7 +940,7 @@ const JEEMainTest = () => {
               </div>
             </Card>
           </div>
-                  
+
 
           {/* Palette Panel */}
           <div className="jee-palette-panel">
@@ -976,14 +976,13 @@ const JEEMainTest = () => {
                   {getAllQuestions().map((q, index) => {
                     const status = getQuestionStatus(index);
                     const isActive = index === currentQuestionIndex;
-                    
+
                     return (
                       <button
                         key={index}
                         onClick={() => jumpToQuestion(index)}
-                        className={`w-full aspect-square rounded font-bold text-sm transition-all question-palette-btn ${
-                          getStatusColor(status)
-                        } ${isActive ? 'ring-4 ring-blue-400 ring-offset-2' : ''} hover:scale-110`}
+                        className={`w-full aspect-square rounded font-bold text-sm transition-all question-palette-btn ${getStatusColor(status)
+                          } ${isActive ? 'ring-4 ring-blue-400 ring-offset-2' : ''} hover:scale-110`}
                       >
                         {q?.questionNumber || (index + 1)}
                       </button>

@@ -5,6 +5,7 @@ import { API_URL } from '../../services/api';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import Badge from '../../components/ui/Badge';
+import Loading from '../../components/Loading';
 
 const PromoCodeManagement = () => {
   const [promoCodes, setPromoCodes] = useState([]);
@@ -113,7 +114,7 @@ const PromoCodeManagement = () => {
 
   if (loading) {
     return <div className="flex items-center justify-center min-h-screen">
-      <div className="text-xl">Loading promo codes...</div>
+      <Loading />
     </div>;
   }
 

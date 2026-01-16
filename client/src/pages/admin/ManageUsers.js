@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import './ManageUsers.css';
+import Loading from '../../components/Loading';
 
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
@@ -124,7 +125,7 @@ const ManageUsers = () => {
   });
 
   if (loading) {
-    return <div className="manage-users loading">Loading users...</div>;
+    return <div className="manage-users loading"><Loading /></div>;
   }
 
   return (

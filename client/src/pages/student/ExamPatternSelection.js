@@ -6,6 +6,7 @@ import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import DemoTestSelectionModal from '../../components/DemoTestSelectionModal';
 import { API_URL } from '../../services/api';
+import Loading from '../../components/Loading';
 
 const ExamPatternSelection = () => {
   const [subscriptions, setSubscriptions] = useState([]);
@@ -224,7 +225,7 @@ const ExamPatternSelection = () => {
 
   if (loading) {
     return <div className="flex items-center justify-center min-h-screen">
-      <div className="text-xl">Loading...</div>
+      <Loading />
     </div>;
   }
 

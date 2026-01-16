@@ -5,6 +5,7 @@ import LatexRenderer from '../../components/LatexRenderer';
 import './ManageDemoTest.css';
 import { API_URL } from '../../services/api';
 import { getChapters, getTopics } from '../../data/chaptersTopics';
+import Loading from '../../components/Loading';
 
 const ManageDemoTest = () => {
   const [demoTest, setDemoTest] = useState(null);
@@ -471,7 +472,7 @@ const ManageDemoTest = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <Loading />
   }
 
   return (

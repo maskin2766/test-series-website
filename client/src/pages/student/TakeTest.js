@@ -4,6 +4,7 @@ import { toast } from 'react-toastify';
 import { testService, resultService } from '../../services/api';
 import Card from '../../components/ui/Card';
 import './TakeTest.css';
+import Loading from '../../components/Loading';
 
 const TakeTest = () => {
   const { testId } = useParams();
@@ -333,10 +334,7 @@ const TakeTest = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <div className="text-center">
-          <div className="text-4xl mb-4">⏳</div>
-          <p className="text-xl text-gray-600">Loading test...</p>
-        </div>
+        <Loading />
       </div>
     );
   }

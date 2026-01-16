@@ -6,6 +6,7 @@ import { resultService, API_URL } from '../../services/api';
 import LatexRenderer from '../../components/LatexRenderer';
 // PDF export removed
 import './DemoResultDetail.css'; // Use same CSS as Demo
+import Loading from '../../components/Loading';
 
 
 const ResultDetail = () => {
@@ -61,7 +62,7 @@ const ResultDetail = () => {
   // PDF generation removed
 
   if (loading) {
-    return <div className="demo-loading">Loading your results...</div>;
+    return <Loading />
   }
 
   if (!result) {

@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { testService, resultService } from '../../services/api';
 import './TakeTest.css';
+import Loading from '../../components/Loading';
 
 const TakeTest = () => {
   const { testId } = useParams();
@@ -89,7 +90,7 @@ const TakeTest = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading test...</div>;
+    return <Loading />
   }
 
   if (!test) {

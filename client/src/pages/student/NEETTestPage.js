@@ -6,6 +6,7 @@ import LatexRenderer from '../../components/LatexRenderer';
 import OMRSheet from '../../components/OMRSheet';
 import { API_URL } from '../../services/api';
 import './NEETTestPage.css';
+import Loading from '../../components/Loading';
 
 const NEETTestPage = () => {
   const { testId } = useParams();
@@ -395,9 +396,8 @@ useEffect(() => {
 
   if (loading) {
     return (
-      <div className="neet-test-loading">
-        <div className="spinner"></div>
-        <p>Loading NEET Demo Test...</p>
+      <div className='flex h-screen justify-center items-center'>
+        <Loading />
       </div>
     );
   }

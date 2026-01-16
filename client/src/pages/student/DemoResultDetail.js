@@ -10,6 +10,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import './DemoResultDetail.css';
 import html2pdf from 'html2pdf.js';
+import Loading from '../../components/Loading';
 
 const DemoResultDetail = () => {
 const pdfRef = useRef(null);
@@ -169,7 +170,7 @@ const pdfRef = useRef(null);
 };
 
   if (loading) {
-    return <div className="demo-loading">Loading your results</div>;
+    return <Loading />
   }
 
   if (!result) {

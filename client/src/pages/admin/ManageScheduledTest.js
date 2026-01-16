@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import './ManageDemoTest.css';
 import LatexRenderer from '../../components/LatexRenderer';
 import { getChapters, getTopics } from '../../data/chaptersTopics';
+import Loading from '../../components/Loading';
 
 const API_URL = 'https://test-series-backend-dyfc.onrender.com/api';
 
@@ -510,7 +511,7 @@ const ManageScheduledTest = () => {
       </div>
 
       {loading ? (
-        <div className="loading">Loading tests...</div>
+        <Loading />
       ) : (
         <div className="tests-grid">
           {tests.length === 0 ? (

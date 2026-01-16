@@ -6,6 +6,7 @@ import LatexRenderer from '../../components/LatexRenderer';
 import './ManageNEETDemoTest.css';
 import { API_URL } from '../../services/api';
 import { getChapters, getTopics } from '../../data/chaptersTopics';
+import Loading from '../../components/Loading';
 
 const ManageNEETDemoTest = () => {
   const [neetTest, setNEETTest] = useState(null);
@@ -419,7 +420,7 @@ const ManageNEETDemoTest = () => {
   };
 
   if (loading) {
-    return <div className="manage-neet-test loading">Loading...</div>;
+    return <div className="manage-neet-test loading"><Loading /></div>;
   }
 
   return (

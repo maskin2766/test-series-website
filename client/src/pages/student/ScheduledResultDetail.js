@@ -5,6 +5,7 @@ import axios from 'axios';
 import { API_URL } from '../../services/api';
 import LatexRenderer from '../../components/LatexRenderer';
 import './DemoResultDetail.css'; // Use same CSS as Demo
+import Loading from '../../components/Loading';
 
 const ScheduledResultDetail = () => {
   const { resultId } = useParams();
@@ -61,7 +62,7 @@ const ScheduledResultDetail = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading result...</div>;
+    return <Loading />
   }
 
   if (!result) {

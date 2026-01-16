@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { resultService } from '../../services/api';
 import './Results.css';
+import Loading from '../../components/Loading';
 
 const Results = () => {
   const [results, setResults] = useState([]);
@@ -35,7 +36,7 @@ const Results = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading results...</div>;
+    return <Loading />
   }
 
   return (

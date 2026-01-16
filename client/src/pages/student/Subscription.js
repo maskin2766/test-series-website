@@ -6,6 +6,7 @@ import QRCode from 'qrcode';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
 import './Subscription.css';
+import Loading from '../../components/Loading';
 
 const Subscription = () => {
   const [plans] = useState([
@@ -178,13 +179,13 @@ const Subscription = () => {
 
   if (loading) {
     return <div className="flex items-center justify-center min-h-screen">
-      <div className="text-xl">Loading...</div>
+      <Loading />
     </div>;
   }
 
   if (loading) {
     return <div className="flex items-center justify-center min-h-screen">
-      <div className="text-xl">Loading...</div>
+      <Loading />
     </div>;
   }
 

@@ -5,6 +5,7 @@ import axios from 'axios';
 import { API_URL } from '../../services/api';
 import Card from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
+import Loading from '../../components/Loading';
 
 const TestSeries = () => {
   const [sundayTests, setSundayTests] = useState([]);
@@ -67,12 +68,7 @@ const TestSeries = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading test series...</p>
-        </div>
-      </div>
+      <Loading />
     );
   }
 

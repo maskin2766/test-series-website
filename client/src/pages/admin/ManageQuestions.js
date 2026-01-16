@@ -3,6 +3,7 @@ import { toast } from 'react-toastify';
 import { adminService } from '../../services/api';
 import LatexRenderer from '../../components/LatexRenderer';
 import './ManageQuestions.css';
+import Loading from '../../components/Loading';
 
 const ManageQuestions = () => {
   const [questions, setQuestions] = useState([]);
@@ -98,7 +99,7 @@ const ManageQuestions = () => {
       </div>
 
       {loading ? (
-        <div className="loading">Loading questions...</div>
+        <Loading />
       ) : (
         <>
           <div className="questions-list">

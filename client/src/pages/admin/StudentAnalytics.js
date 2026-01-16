@@ -3,6 +3,7 @@ import axios from 'axios';
 import { API_URL } from '../../services/api';
 import { toast } from 'react-toastify';
 import './Dashboard.css';
+import Loading from '../../components/Loading';
 
 const StudentAnalytics = () => {
   const [students, setStudents] = useState([]);
@@ -49,7 +50,7 @@ const StudentAnalytics = () => {
   if (loading) {
     return (
       <div className="container">
-        <div className="loading">Loading student analytics...</div>
+        <Loading />
       </div>
     );
   }

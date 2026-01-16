@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { resultService, paymentService } from '../../services/api';
 import './Dashboard.css';
+import Loading from '../../components/Loading';
 
 const StudentDashboard = () => {
   const [analytics, setAnalytics] = useState(null);
@@ -53,10 +54,7 @@ const StudentDashboard = () => {
 
   if (loading) {
     return (
-      <div className="modern-loading">
-        <div className="loading-spinner"></div>
-        <p>Loading your dashboard...</p>
-      </div>
+      <Loading />
     );
   }
 

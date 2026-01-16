@@ -49,13 +49,14 @@ import PaymentApproval from './pages/admin/PaymentApproval';
 import PromoCodeManagement from './pages/admin/PromoCodeManagement';
 import StudentAnalytics from './pages/admin/StudentAnalytics';
 import DemoLeads from './pages/admin/DemoLeads';
+import Loading from './components/Loading';
 
 // Protected Route Component
 const ProtectedRoute = ({ children, adminOnly = false }) => {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return <div className="loading">Loading...</div>;
+    return <Loading />
   }
 
   if (!user) {
